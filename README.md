@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="ytlogo.png" alt="DoubleTap Back App Icon" width="128" height="128" style="border-radius: 28px;" />
+<img src="app/src/main/res/drawable/app_icon_1794036751992.jpg" alt="DoubleTap Back App Icon" width="128" height="128" style="border-radius: 28px;" />
 
 # ⚡ DoubleTap Back
 
