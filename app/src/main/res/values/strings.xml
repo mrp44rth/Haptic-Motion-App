@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">DoubleTap Back</string>
+    <string name="accessibility_service_description">Enables DoubleTap Back to detect rear-panel double taps and launch your selected application reliably in the background across all Android versions and OEM skins.</string>
+</resources>
