@@ -42,16 +42,16 @@
 
 ```mermaid
 flowchart TD
-    A[📱 Hardware Accelerometer + Gyroscope<br/>SENSOR_DELAY_GAME ~50–60Hz] --> B[Low-Pass Gravity Filter<br/>α = 0.82]
-    B --> C[High-Pass Dynamic Z-Axis + Jerk<br/>Impulse = 0.7·|linearZ| + 0.6·|ΔZ|]
-    C --> D{Qualification Checks}
-    D -->|Gyro < 3.2 rad/s<br/>Z-Axis Dominant<br/>Debounce ≥ 130ms| E[Finite State Machine]
-    D -->|Walking / Swinging / Noise| X[❌ Rejected]
-    E -->|Tap 1 → Tap 2<br/>140ms – 700ms window| F[⚡ Double-Tap Confirmed!]
-    F --> G[Cooldown Lock<br/>800ms – 3000ms]
-    F --> H[GestureDetectionService / AccessibilityService]
-    H --> I[📳 Haptic + 🔊 Sound Feedback]
-    H --> J[🚀 4-Tier Background App Launcher]
+    A["📱 Hardware Accelerometer + Gyroscope<br/>SENSOR_DELAY_GAME ~50–60Hz"] --> B["Low-Pass Gravity Filter<br/>α = 0.82"]
+    B --> C["High-Pass Dynamic Z-Axis + Jerk<br/>Impulse = 0.7·abs(linearZ) + 0.6·abs(ΔZ)"]
+    C --> D{"Qualification Checks"}
+    D -->|"Gyro &lt; 3.2 rad/s<br/>Z-Axis Dominant<br/>Debounce ≥ 130ms"| E["Finite State Machine"]
+    D -->|"Walking / Swinging / Noise"| X["❌ Rejected"]
+    E -->|"Tap 1 → Tap 2<br/>140ms – 700ms window"| F["⚡ Double-Tap Confirmed!"]
+    F --> G["Cooldown Lock<br/>800ms – 3000ms"]
+    F --> H["GestureDetectionService / AccessibilityService"]
+    H --> I["📳 Haptic + 🔊 Sound Feedback"]
+    H --> J["🚀 4-Tier Background App Launcher"]
 ```
 
 ### Sensitivity Calibration Presets
@@ -124,7 +124,7 @@ DoubleTap Back follows strict least-privilege principles—every permission has 
 ## 🗂️ Project Structure
 
 ```text
-DoubleTap-Back/
+Haptic-Motion-App/
 ├── app/src/main/
 │   ├── AndroidManifest.xml                      # Permissions, FGS specialUse, Accessibility & BootReceiver
 │   ├── java/com/example/
@@ -175,8 +175,8 @@ DoubleTap-Back/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/DoubleTap-Back.git
-cd DoubleTap-Back
+git clone https://github.com/mrp44rth/Haptic-Motion-App
+cd Haptic-Motion-App
 
 # 2. Run unit & Robolectric tests
 ./gradlew :app:testDebugUnitTest
